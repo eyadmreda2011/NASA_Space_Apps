@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات المريخية - مستعمرة المريخ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1c1917 100%);
+            min-height: 100vh;
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .glow-green {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .product-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(249, 115, 22, 0.6);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+        }
+
+        .resource-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(34, 197, 94, 0.8);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .conversion-flow {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .conversion-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        @keyframes slide-right {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(10px);
+            }
+        }
+
+        .arrow-animate {
+            animation: slide-right 1.5s ease-in-out infinite;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">
+                Martian Products
+            </h1>
+            <p class="text-green-300 text-lg">   Converting recycled materials into products for life on Mars </p>
+            <div class="mt-4 flex justify-center gap-4">
+                <a href="index.html" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition-all">
+                 Home
+                </a>
+                <a href="station.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-all">
+                 Recycling Station
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Resource Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="stat-card rounded-xl p-6">
+                <div class="text-cyan-400 text-sm mb-2"> Available Purified Water </div>
+                <div class="text-3xl font-bold text-white" id="water-available">0</div>
+                <div class="text-gray-400 text-xs mt-1">Liter</div>
+            </div>
+            <div class="stat-card rounded-xl p-6">
+                <div class="text-green-400 text-sm mb-2"> Available Compost</div>
+                <div class="text-3xl font-bold text-white" id="compost-available">0</div>
+                <div class="text-gray-400 text-xs mt-1">Kg</div>
+            </div>
+            <div class="stat-card rounded-xl p-6">
+                <div class="text-purple-400 text-sm mb-2"> Available Raw Materials </div>
+                <div class="text-3xl font-bold text-white" id="materials-available">0</div>
+                <div class="text-gray-400 text-xs mt-1">Kg</div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Product 1: Oxygen Generator -->
+            <div class="product-card rounded-xl p-6">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3 float-animation">💨</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Oxygen Generator </h3>
+                    <p class="text-gray-400 text-sm">Water analysis to produce oxygen </p>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2"> Required Materials:</div>
+                    <span class="resource-badge bg-cyan-600 text-white">💧 Purified water: 5 liters</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Production Output:</div>
+                    <div class="text-green-400 font-semibold">🌬️ 10 liters of oxygen </div>
+                </div>
+                
+                <button onclick="produceProduct('oxygen', 5, 0, 0)" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white py-3 rounded-lg font-bold transition-all glow">
+                   Produce Oxygen
+                </button>
+            </div>
+
+            <!-- Product 2: Hydroponic Farm -->
+            <div class="product-card rounded-xl p-6">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3 float-animation">🌿</div>
+                    <h3 class="text-2xl font-bold text-white mb-2"> Hydroponic Farm </h3>
+                    <p class="text-gray-400 text-sm"> Growing plants without soil</p>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2"> Required Materials:</div>
+                    <span class="resource-badge bg-cyan-600 text-white">💧 Water: 3 liters</span>
+                    <span class="resource-badge bg-green-600 text-white">🌱 Compost: 2 kg</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Production Output:</div>
+                    <div class="text-green-400 font-semibold">🥬 5 kg of fresh vegetables</div>
+                </div>
+                
+                <button onclick="produceProduct('farm', 3, 2, 0)" class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white py-3 rounded-lg font-bold transition-all glow-green">
+                    Create Farm
+                </button>
+            </div>
+
+            <!-- Product 3: Building Bricks -->
+            <div class="product-card rounded-xl p-6">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3 float-animation">🧱</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Building Bricks </h3>
+                    <p class="text-gray-400 text-sm"> Building materials for Martian habitats </p>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2"> Required Materials: </div>
+                    <span class="resource-badge bg-purple-600 text-white">🧱 Raw materials: 4 kg</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Production Output:</div>
+                    <div class="text-green-400 font-semibold">🏗️ 20 pieces of building bricks</div>
+                </div>
+                
+                <button onclick="produceProduct('bricks', 0, 0, 4)" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-3 rounded-lg font-bold transition-all">
+                    Manufacture Bricks
+                </button>
+            </div>
+
+            <!-- Product 4: Water Purification System -->
+            <div class="product-card rounded-xl p-6">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3 float-animation">💧</div>
+                    <h3 class="text-2xl font-bold text-white mb-2"> Water Purification System</h3>
+                    <p class="text-gray-400 text-sm"> Improving water quality</p>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2"> Required Materials:</div>
+                    <span class="resource-badge bg-cyan-600 text-white">💧 Water: 2 liters</span>
+                    <span class="resource-badge bg-purple-600 text-white">🧱 Materials: 1 kg</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Production Output:</div>
+                    <div class="text-green-400 font-semibold">🚰 Purification system (capacity 50 liters/day)</div>
+                </div>
+                
+                <button onclick="produceProduct('purification', 2, 0, 1)" class="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white py-3 rounded-lg font-bold transition-all">
+                   Build System
+                </button>
+            </div>
+
+            <!-- Product 5: Biofuel -->
+            <div class="product-card rounded-xl p-6">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3 float-animation">⚡</div>
+                    <h3 class="text-2xl font-bold text-white mb-2"> Biofuel </h3>
+                    <p class="text-gray-400 text-sm"> Energy from organic materials </p>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2"> Required Materials:</div>
+                    <span class="resource-badge bg-green-600 text-white">🌱  Compost: 5 kg </span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Production Output:</div>
+                    <div class="text-green-400 font-semibold">⚡15 kilowatt-hours of energy </div>
+                </div>
+                
+                <button onclick="produceProduct('biofuel', 0, 5, 0)" class="w-full bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white py-3 rounded-lg font-bold transition-all">
+                    Produce Fuel
+                </button>
+            </div>
+
+            <!-- Product 6: 3D Printing Filament -->
+            <div class="product-card rounded-xl p-6">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3 float-animation">🖨️</div>
+                    <h3 class="text-2xl font-bold text-white mb-2"> 3D Printing Filament </h3>
+                    <p class="text-gray-400 text-sm"> Materials for 3D printing </p>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Required Materials: </div>
+                    <span class="resource-badge bg-purple-600 text-white">🧱 Raw materials: 3 kg </span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="text-gray-300 text-sm mb-2">Production Output:</div>
+                    <div class="text-green-400 font-semibold">🔧2.5 kg of printing filament</div>
+                </div>
+                
+                <button onclick="produceProduct('filament', 0, 0, 3)" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-bold transition-all">
+                     Manufacture Filament
+                </button>
+            </div>
+        </div>
+
+        <!-- Production Log -->
+        <div class="product-card rounded-xl p-6">
+            <h2 class="text-2xl font-bold text-orange-400 mb-4 text-center"> Production Log </h2>
+            <div id="production-log" class="space-y-2 max-h-60 overflow-y-auto">
+                <div class="text-gray-400 text-center text-sm">   No products have been produced yet...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load resources from localStorage
+        function loadResources() {
+            const water = parseFloat(localStorage.getItem('waterOutput') || 0);
+            const compost = parseFloat(localStorage.getItem('compostOutput') || 0);
+            const materials = parseFloat(localStorage.getItem('materialsOutput') || 0);
+            
+            document.getElementById('water-available').textContent = water.toFixed(1);
+            document.getElementById('compost-available').textContent = compost.toFixed(1);
+            document.getElementById('materials-available').textContent = materials.toFixed(1);
+            
+            return { water, compost, materials };
+        }
+
+        // Save resources to localStorage
+        function saveResources(water, compost, materials) {
+            localStorage.setItem('waterOutput', water);
+            localStorage.setItem('compostOutput', compost);
+            localStorage.setItem('materialsOutput', materials);
+        }
+
+        // Product definitions
+        const products = {
+            oxygen: { name: 'Oxygen Generator', icon: '💨', output: '10 liters of breathable oxygen' },
+            farm: { name: 'Hydroponic Farm', icon: '🌿', output: '5 kg of fresh vegetables' },
+            bricks: { name: 'Building Bricks', icon: '🧱', output: '20 pieces of durable building bricks'  },
+            purification: { name: 'Water Purification System', icon: '💧', output: 'Purification system (capacity 50 liters/day)' },
+            biofuel: { name: 'Biofuel', icon: '⚡', output: '15 kilowatt-hours of electrical energy' },
+            filament: { name: '3D Printing Filament', icon: '🖨️', output: '2.5 kg of printing filament' }
+        };
+
+        // Produce product function
+        function produceProduct(productType, waterNeeded, compostNeeded, materialsNeeded) {
+            const resources = loadResources();
+            
+            // Check if enough resources
+            if (resources.water < waterNeeded) {
+                alert('❌ Not enough purified water!\nRequired: ' + waterNeeded + ' liters\nAvailable: ' + resources.water.toFixed(1) + ' liters');
+                return;
+            }
+            if (resources.compost < compostNeeded) {
+                alert('❌ Not enough compost!\nRequired: ' + compostNeeded + ' kg\nAvailable: ' + resources.compost.toFixed(1) + ' kg');
+                return;
+            }
+            if (resources.materials < materialsNeeded) {
+                alert('❌ Not enough raw materials!\nRequired: ' + materialsNeeded + ' kg\nAvailable: ' + resources.materials.toFixed(1) + ' kg');
+                return;
+            }
+            
+            // Deduct resources
+            resources.water -= waterNeeded;
+            resources.compost -= compostNeeded;
+            resources.materials -= materialsNeeded;
+            
+            // Save updated resources
+            saveResources(resources.water, resources.compost, resources.materials);
+            
+            // Update display
+            loadResources();
+            
+            // Add to production log
+            addToLog(productType);
+            
+            // Success message
+            const product = products[productType];
+            alert('✅ Successfully produced ' + product.name + ' Successfully!\n\n' + product.icon + ' ' + product.output);
+        }
+
+        // Add to production log
+        function addToLog(productType) {
+            const product = products[productType];
+            const log = document.getElementById('production-log');
+            
+            // Remove "no products" message if exists
+            if (log.children.length === 1 && log.children[0].textContent.includes('Not done')) {
+                log.innerHTML = '';
+            }
+            
+            const timestamp = new Date().toLocaleTimeString('ar-EG');
+            const entry = document.createElement('div');
+            entry.className = 'bg-gray-800 rounded-lg p-3 border border-green-500';
+            entry.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">${product.icon}</span>
+                        <div>
+                            <div class="text-white font-semibold">${product.name}</div>
+                            <div class="text-gray-400 text-xs">${product.output}</div>
+                        </div>
+                    </div>
+                    <div class="text-green-400 text-sm">${timestamp}</div>
+                </div>
+            `;
+            
+            log.insertBefore(entry, log.firstChild);
+        }
+
+        // Initialize
+        loadResources();
+    </script>
+</body>
+</html>

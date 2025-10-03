@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bio-Resource Recovery Unit on Mars </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1c1917 100%);
+            min-height: 100vh;
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .glow-orange {
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+            }
+        }
+
+        .processing {
+            animation: pulse-glow 1s ease-in-out infinite;
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spin-animation {
+            animation: spin-slow 2s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-animation {
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .waste-item {
+            display: inline-block;
+            margin: 4px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .panel {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .process-step {
+            transition: all 0.3s ease;
+            opacity: 0.4;
+        }
+
+        .process-step.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .process-step.completed {
+            opacity: 0.7;
+        }
+
+        .step-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .step-indicator.active {
+            animation: pulse-glow 1s ease-in-out infinite;
+        }
+
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in {
+            animation: slide-in 0.5s ease-out;
+        }
+
+        /* Step-specific animations */
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes flame {
+            0%, 100% { 
+                transform: scale(1) translateY(0);
+                filter: brightness(1);
+            }
+            50% { 
+                transform: scale(1.1) translateY(-5px);
+                filter: brightness(1.3);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1);
+            }
+            25% { 
+                transform: scale(1.2) rotate(90deg);
+                filter: brightness(1.5);
+            }
+            50% { 
+                transform: scale(0.9) rotate(180deg);
+                filter: brightness(1);
+            }
+            75% { 
+                transform: scale(1.2) rotate(270deg);
+                filter: brightness(1.5);
+            }
+        }
+
+        @keyframes check-bounce {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .step-icon {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .process-step.active .step-icon.animate-collect {
+            animation: bounce-in 0.6s ease-out;
+        }
+
+        .process-step.active .step-icon.animate-analyze {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .process-step.active .step-icon.animate-heat {
+            animation: flame 1s ease-in-out infinite;
+        }
+
+        .process-step.active .step-icon.animate-purify {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .process-step.active .step-icon.animate-complete {
+            animation: check-bounce 0.8s ease-in-out;
+        }
+
+        /* Particle effects */
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: particle-float 2s ease-out infinite;
+        }
+
+        /* Flow animation between steps */
+        @keyframes flow {
+            0% {
+                transform: translateX(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .flow-indicator {
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+            animation: flow 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">
+                 Bio-Resource Recovery Unit
+            </h1>
+            <p class="text-blue-300 text-lg"> Martian Habitat - 	Automated Recycling System</p>
+            <div class="mt-4 flex justify-center gap-4">
+                <a href="index.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-all">
+                   Home
+                </a>
+                <a href="products.html" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition-all">
+                    Martian Products
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="stat-card rounded-xl p-6">
+                <div class="text-blue-400 text-sm mb-2"> System Efficiency </div>
+                <div class="text-3xl font-bold text-white" id="efficiency">97.5%</div>
+            </div>
+            <div class="stat-card rounded-xl p-6">
+                <div class="text-orange-400 text-sm mb-2"> Completed Cycles </div>
+                <div class="text-3xl font-bold text-white" id="cycles">0</div>
+            </div>
+            <div class="stat-card rounded-xl p-6">
+                <div class="text-green-400 text-sm mb-2"> Energy Consumption/Cycle</div>
+                <div class="text-3xl font-bold text-white">5.2 kWh</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Input Panel -->
+            <div class="panel rounded-xl p-6">
+                <h2 class="text-2xl font-bold text-orange-400 mb-4 text-center">🤖 Automated Sorting Robot </h2>
+                <p class="text-gray-400 text-sm text-center mb-6"> Sorted Wastes</p>
+                
+                <!-- Organic Waste -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">🍃</span>
+                            <div>
+                                <div class="text-white font-semibold">Organic Waste </div>
+                                <!-- <div class="text-gray-400 text-sm">Organic Waste</div>-->
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl font-bold text-green-400" id="organic-count">0</span>
+                            <button onclick="addWaste('organic')" class="bg-green-600 hover:bg-green-700 text-white w-10 h-10 rounded-lg font-bold text-xl transition-all">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Greywater -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">💧</span>
+                            <div>
+                                <div class="text-white font-semibold"> Greywater</div>
+                               <!-- <div class="text-gray-400 text-sm">Greywater</div>-->
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl font-bold text-blue-400" id="water-count">0</span>
+                            <button onclick="addWaste('water')" class="bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 rounded-lg font-bold text-xl transition-all">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plastics -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">♻️</span>
+                            <div>
+                                <div class="text-white font-semibold">Plastics & Polymers</div>
+                             <!--   <div class="text-gray-400 text-sm">Plastics & Polymers</div>-->
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl font-bold text-purple-400" id="plastic-count">0</span>
+                            <button onclick="addWaste('plastic')" class="bg-purple-600 hover:bg-purple-700 text-white w-10 h-10 rounded-lg font-bold text-xl transition-all">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Recycler Unit -->
+            <div class="panel rounded-xl p-6">
+                <h2 class="text-2xl font-bold text-blue-400 mb-4 text-center"> Main Machine </h2>
+                
+                <!-- Progress Bar -->
+                <div class="mb-4">
+                    <div class="bg-gray-700 rounded-full h-4 overflow-hidden">
+                        <div id="progress-bar" class="progress-bar bg-gradient-to-r from-blue-500 to-orange-500 h-full" style="width: 0%"></div>
+                    </div>
+                    <div class="text-center text-gray-400 text-sm mt-1" id="progress-text">0%</div>
+                </div>
+
+                <!-- Collection Chamber -->
+                <div class="bg-gray-800 rounded-xl p-4 mb-4 min-h-[120px] border-2 border-gray-700">
+                    <div class="text-orange-300 text-sm font-semibold mb-2 text-center"> Collection Chamber </div>
+                    <div id="collection-chamber" class="text-center flex flex-wrap justify-center items-center min-h-[60px]">
+                        <span class="text-gray-500 text-sm">Empty</span>
+                    </div>
+                </div>
+
+                <!-- Processing Core -->
+                <div class="bg-gradient-to-br from-blue-900 to-purple-900 rounded-xl p-6 mb-4 min-h-[120px] border-2 border-blue-500 glow flex items-center justify-center" id="processing-core">
+                    <div class="text-center">
+                        <div class="text-6xl mb-2" id="core-icon">⚙️</div>
+                        <div class="text-blue-300 text-sm font-semibold"> Processing Unit </div>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button id="start-btn" onclick="startRecycling()" class="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white py-4 rounded-xl font-bold text-lg transition-all glow-orange btn-disabled" disabled>
+                   Start Recycling Cycle
+                </button>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="panel rounded-xl p-6">
+                <h2 class="text-2xl font-bold text-green-400 mb-6 text-center"> Recovered Resources </h2>
+                
+                <!-- Purified Water -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">🥤</span>
+                            <div>
+                                <div class="text-white font-semibold"> Purified Water </div>
+                               <!-- <div class="text-gray-400 text-sm">Purified Water</div>-->
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-2xl font-bold text-cyan-400" id="water-output">0</div>
+                            <div class="text-gray-400 text-xs">Liter</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compost -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">🌱</span>
+                            <div>
+                                <div class="text-white font-semibold"> Compost</div>
+                               <!-- <div class="text-gray-400 text-sm">Compost</div>-->
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-2xl font-bold text-green-400" id="compost-output">0</div>
+                            <div class="text-gray-400 text-xs">Kg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Raw Materials -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">🧱</span>
+                            <div>
+                                <div class="text-white font-semibold"> Raw Materials </div>
+                               <!-- <div class="text-gray-400 text-sm">Raw Materials</div>-->
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-2xl font-bold text-purple-400" id="materials-output">0</div>
+                            <div class="text-gray-400 text-xs">Kg</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Steps Section -->
+        <div class="mt-8 panel rounded-xl p-6">
+            <h2 class="text-2xl font-bold text-cyan-400 mb-6 text-center"> Recycling Process Steps </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- Step 1 -->
+                <div class="process-step" id="step-1">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-indicator bg-blue-600 text-white mb-3">
+                            <span>1</span>
+                        </div>
+                        <div class="text-3xl mb-2 step-icon animate-collect">📥</div>
+                        <div class="text-white font-semibold mb-1"> Waste Collection </div>
+                        <div class="text-gray-400 text-xs"> Collecting materials in the chamber</div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-step" id="step-2">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-indicator bg-purple-600 text-white mb-3">
+                            <span>2</span>
+                        </div>
+                        <div class="text-3xl mb-2 step-icon animate-analyze">🤖</div>
+                        <div class="text-white font-semibold mb-1"> Robotic Sorting</div>
+                        <div class="text-gray-400 text-xs"> Automated classification of materials</div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step" id="step-3">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-indicator bg-orange-600 text-white mb-3">
+                            <span>3</span>
+                        </div>
+                        <div class="text-3xl mb-2 step-icon animate-heat">🔥</div>
+                        <div class="text-white font-semibold mb-1"> Thermal Processing ة</div>
+                        <div class="text-gray-400 text-xs"> Analysis of organic materials</div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-step" id="step-4">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-indicator bg-cyan-600 text-white mb-3">
+                            <span>4</span>
+                        </div>
+                        <div class="text-3xl mb-2 step-icon animate-purify">💎</div>
+                        <div class="text-white font-semibold mb-1"> Purification and Separation </div>
+                        <div class="text-gray-400 text-xs"> Resource extraction </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="process-step" id="step-5">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="step-indicator bg-green-600 text-white mb-3">
+                            <span>5</span>
+                        </div>
+                        <div class="text-3xl mb-2 step-icon animate-complete">✅</div>
+                        <div class="text-white font-semibold mb-1"> Storage and Distribution </div>
+                        <div class="text-gray-400 text-xs"> Preparing resources for use</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Step Description -->
+            <div class="mt-6 bg-gray-800 rounded-xl p-4 border-2 border-cyan-500">
+                <div class="text-cyan-300 text-sm font-semibold mb-2 text-center"> Current Step </div>
+                <div id="current-step-description" class="text-white text-center text-lg">
+                    Waiting for process to start...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Process steps descriptions
+        const processSteps = [
+            {
+                id: 1,
+                title: "Waste Collection",
+                description: "Collecting and storing different materials in the primary collection chamber"
+            },
+            {
+                id: 2,
+                title: "Robotic Sorting",
+                description: "Advanced robot examines materials and automatically classifies them according to their type and chemical properties"
+            },
+            {
+                id: 3,
+                title: "Thermal Processing",
+                description: "Applying heat and pressure to break down organic materials and polymers"
+            },
+            {
+                id: 4,
+                title: "Purification and Separation",
+                description: "Extracting pure resources and separating water and raw materials"
+            },
+            {
+                id: 5,
+                title: "Storage and Distribution",
+                description: "Preparing recovered resources and storing them for use in the colony"
+            }
+        ];
+
+        // State management
+        let state = {
+            organic: 0,
+            water: 0,
+            plastic: 0,
+            waterOutput: 0,
+            compostOutput: 0,
+            materialsOutput: 0,
+            cycles: 0,
+            isProcessing: false,
+            currentStep: 0
+        };
+
+        // Add waste function
+        function addWaste(type) {
+            if (state.isProcessing) return;
+            
+            state[type]++;
+            updateUI();
+            updateCollectionChamber();
+            checkStartButton();
+        }
+
+        // Update UI counters
+        function updateUI() {
+            document.getElementById('organic-count').textContent = state.organic;
+            document.getElementById('water-count').textContent = state.water;
+            document.getElementById('plastic-count').textContent = state.plastic;
+            document.getElementById('water-output').textContent = state.waterOutput.toFixed(1);
+            document.getElementById('compost-output').textContent = state.compostOutput.toFixed(1);
+            document.getElementById('materials-output').textContent = state.materialsOutput.toFixed(1);
+            document.getElementById('cycles').textContent = state.cycles;
+        }
+
+        // Update collection chamber visual
+        function updateCollectionChamber() {
+            const chamber = document.getElementById('collection-chamber');
+            chamber.innerHTML = '';
+            
+            const totalWaste = state.organic + state.water + state.plastic;
+            
+            if (totalWaste === 0) {
+                chamber.innerHTML = '<span class="text-gray-500 text-sm">Empty</span>';
+                return;
+            }
+
+            // Add organic waste items
+            for (let i = 0; i < state.organic; i++) {
+                const item = document.createElement('span');
+                item.className = 'waste-item bg-green-600 text-white';
+                item.textContent = '🍃';
+                chamber.appendChild(item);
+            }
+
+            // Add water items
+            for (let i = 0; i < state.water; i++) {
+                const item = document.createElement('span');
+                item.className = 'waste-item bg-blue-600 text-white';
+                item.textContent = '💧';
+                chamber.appendChild(item);
+            }
+
+            // Add plastic items
+            for (let i = 0; i < state.plastic; i++) {
+                const item = document.createElement('span');
+                item.className = 'waste-item bg-purple-600 text-white';
+                item.textContent = '♻️';
+                chamber.appendChild(item);
+            }
+        }
+
+        // Check if start button should be enabled
+        function checkStartButton() {
+            const startBtn = document.getElementById('start-btn');
+            const totalWaste = state.organic + state.water + state.plastic;
+            
+            if (totalWaste > 0 && !state.isProcessing) {
+                startBtn.disabled = false;
+                startBtn.classList.remove('btn-disabled');
+            } else {
+                startBtn.disabled = true;
+                startBtn.classList.add('btn-disabled');
+            }
+        }
+
+        // Update process step visualization
+        function updateProcessStep(stepNumber) {
+            // Reset all steps
+            for (let i = 1; i <= 5; i++) {
+                const stepElement = document.getElementById(`step-${i}`);
+                const indicatorElement = stepElement.querySelector('.step-indicator');
+                
+                stepElement.classList.remove('active', 'completed');
+                indicatorElement.classList.remove('active');
+                
+                if (i < stepNumber) {
+                    stepElement.classList.add('completed');
+                } else if (i === stepNumber) {
+                    stepElement.classList.add('active');
+                    indicatorElement.classList.add('active');
+                }
+            }
+            
+            // Update description
+            if (stepNumber > 0 && stepNumber <= processSteps.length) {
+                const step = processSteps[stepNumber - 1];
+                document.getElementById('current-step-description').innerHTML = 
+                    `<strong>${step.title}:</strong> ${step.description}`;
+            } else {
+                document.getElementById('current-step-description').textContent = 
+                    'Waiting for process to start...';
+            }
+        }
+
+        // Start recycling process
+        function startRecycling() {
+            if (state.isProcessing) return;
+            
+            const totalWaste = state.organic + state.water + state.plastic;
+            if (totalWaste === 0) return;
+
+            state.isProcessing = true;
+            state.currentStep = 1;
+            
+            // Disable buttons
+            const startBtn = document.getElementById('start-btn');
+            startBtn.disabled = true;
+            startBtn.classList.add('btn-disabled');
+            
+            // Start animation
+            const processingCore = document.getElementById('processing-core');
+            const coreIcon = document.getElementById('core-icon');
+            processingCore.classList.add('processing');
+            coreIcon.classList.add('spin-animation');
+            
+            // Start with step 1
+            updateProcessStep(1);
+            
+            // Progress bar animation with step updates
+            let progress = 0;
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            
+            const interval = setInterval(() => {
+                progress += 2;
+                progressBar.style.width = progress + '%';
+                progressText.textContent = progress + '%';
+                
+                // Update steps based on progress
+                if (progress >= 20 && state.currentStep === 1) {
+                    state.currentStep = 2;
+                    updateProcessStep(2);
+                } else if (progress >= 40 && state.currentStep === 2) {
+                    state.currentStep = 3;
+                    updateProcessStep(3);
+                } else if (progress >= 60 && state.currentStep === 3) {
+                    state.currentStep = 4;
+                    updateProcessStep(4);
+                } else if (progress >= 80 && state.currentStep === 4) {
+                    state.currentStep = 5;
+                    updateProcessStep(5);
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    completeRecycling();
+                }
+            }, 100); // 5 seconds total (50 intervals * 100ms)
+        }
+
+        // Complete recycling process
+        function completeRecycling() {
+            // Calculate outputs based on conversion formulas
+            // Organic: 2 units -> 1 compost
+            const compostProduced = state.organic / 2;
+            state.compostOutput += compostProduced;
+            
+            // Water: 1 unit -> 0.8 purified water
+            const waterProduced = state.water * 0.8;
+            state.waterOutput += waterProduced;
+            
+            // Plastic: 1 unit -> 0.5 raw materials
+            const materialsProduced = state.plastic * 0.5;
+            state.materialsOutput += materialsProduced;
+            
+            // Reset waste counts
+            state.organic = 0;
+            state.water = 0;
+            state.plastic = 0;
+            
+            // Increment cycles
+            state.cycles++;
+            
+            // Update UI
+            updateUI();
+            updateCollectionChamber();
+            
+            // Save to localStorage for products page
+            localStorage.setItem('waterOutput', state.waterOutput);
+            localStorage.setItem('compostOutput', state.compostOutput);
+            localStorage.setItem('materialsOutput', state.materialsOutput);
+            
+            // Stop animation
+            const processingCore = document.getElementById('processing-core');
+            const coreIcon = document.getElementById('core-icon');
+            processingCore.classList.remove('processing');
+            coreIcon.classList.remove('spin-animation');
+            
+            // Reset progress bar and steps
+            setTimeout(() => {
+                document.getElementById('progress-bar').style.width = '0%';
+                document.getElementById('progress-text').textContent = '0%';
+                state.currentStep = 0;
+                updateProcessStep(0);
+            }, 500);
+            
+            // Re-enable processing
+            state.isProcessing = false;
+            checkStartButton();
+        }
+
+        // Load from localStorage if available
+        function loadFromStorage() {
+            const savedWater = localStorage.getItem('waterOutput');
+            const savedCompost = localStorage.getItem('compostOutput');
+            const savedMaterials = localStorage.getItem('materialsOutput');
+            
+            if (savedWater) state.waterOutput = parseFloat(savedWater);
+            if (savedCompost) state.compostOutput = parseFloat(savedCompost);
+            if (savedMaterials) state.materialsOutput = parseFloat(savedMaterials);
+        }
+
+        // Initialize
+        loadFromStorage();
+        updateUI();
+        updateCollectionChamber();
+        checkStartButton();
+        updateProcessStep(0);
+    </script>
+</body>
+</html>
